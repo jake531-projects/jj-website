@@ -45,11 +45,51 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
     return res.status(400).json({ success: false, errors });
   }
 
-  // Email sending not configured locally — log submission and return success
   const { name, email, message } = req.body;
   const company = (req.body.company || '').trim();
+
   console.log('[Contact Form]', { name, email, company, message });
-  return res.json({ success: true });
+
+  const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    console.error('[Error] Supabase credentials are not set in .env');
+    // We still return success to the user so the form completes, or you can return an error
+    return res.json({ success: true, warning: 'Database credentials missing' });
+  }
+
+  try {
+    // IMPORTANT: Make sure you have a 'contacts' table created in your Supabase project. 
+    // If your table name is different, change the URL below (e.g. /rest/v1/your_table_name).
+    // The table should have columns: name, email, company, message
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/contact_submissions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        company,
+        message
+      })
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('[Supabase Error]', response.status, errorText);
+      return res.status(500).json({ success: false, error: 'Failed to save submission.' });
+    }
+
+    return res.json({ success: true });
+  } catch (error) {
+    console.error('[Fetch Error]', error);
+    return res.status(500).json({ success: false, error: 'Database connection failed.' });
+  }
 });
 
 // ---- Static Files (after API routes) ----

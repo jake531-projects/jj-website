@@ -42,7 +42,7 @@
       <li><a href="#work" class="nav__link">Work</a></li>
       <li><a href="#services" class="nav__link">Services</a></li>
       <li><a href="#process" class="nav__link">Process</a></li>
-      <li><a href="#contact" class="nav__link nav__link--cta">Let's Talk</a></li>
+      <li><a href="letsbuild.html" class="nav__link nav__link--cta">Let's Talk</a></li>
     </ul>
     <div class="nav__actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
@@ -61,7 +61,7 @@
       <li><a href="#work" class="mobile-menu__link">Work</a></li>
       <li><a href="#services" class="mobile-menu__link">Services</a></li>
       <li><a href="#process" class="mobile-menu__link">Process</a></li>
-      <li><a href="#contact" class="mobile-menu__link">Let's Talk</a></li>
+      <li><a href="letsbuild.html" class="mobile-menu__link">Let's Talk</a></li>
     </ul>
   </div>
 
@@ -84,7 +84,7 @@
         J&J Designs crafts fast, beautiful, search-optimized websites that turn your visitors into customers — built and launched in as little as 7 days.
       </p>
       <div class="hero__actions" id="heroActions">
-        <a href="#contact" class="btn btn--primary magnetic">Start Your Project</a>
+        <a href="letsbuild.html" class="btn btn--primary magnetic">Start Your Project</a>
         <a href="#work" class="btn btn--ghost">See Our Work <span class="arrow">→</span></a>
       </div>
     </div>
@@ -148,7 +148,7 @@
             <li>Lightning-fast load times</li>
             <li>CMS integration (if needed)</li>
           </ul>
-          <a href="#contact" class="service-card__link">Get a Quote <span>→</span></a>
+          <a href="letsbuild.html" class="service-card__link">Get a Quote <span>→</span></a>
         </div>
 
         <div class="service-card service-card--accent" data-index="02">
@@ -169,7 +169,7 @@
             <li>Core Web Vitals tuning</li>
             <li>Monthly ranking reports</li>
           </ul>
-          <a href="#contact" class="service-card__link">Get a Quote <span>→</span></a>
+          <a href="letsbuild.html" class="service-card__link">Get a Quote <span>→</span></a>
         </div>
 
       </div>
@@ -355,95 +355,6 @@
     </div>
   </section>
 
-  <!-- CTA / Contact -->
-  <section class="cta section" id="contact">
-    <div class="cta__bg">
-      <div class="cta__orb cta__orb--1"></div>
-      <div class="cta__orb cta__orb--2"></div>
-    </div>
-    <div class="container">
-      <div class="cta__content cta__content--wide">
-        <span class="section-label">Ready to Grow?</span>
-        <h2 class="cta__title reveal-text">Let's Build Something<br />That Works.</h2>
-        <p class="cta__sub">No commitment. No pressure. Just a conversation about what's possible for your business.</p>
-
-        <form class="contact-form" id="contactForm" novalidate>
-          <div class="contact-form__row">
-            <div class="contact-form__field">
-              <label class="contact-form__label" for="cf-name">Your Name <span aria-hidden="true">*</span></label>
-              <input
-                class="contact-form__input"
-                type="text"
-                id="cf-name"
-                name="name"
-                autocomplete="name"
-                placeholder="Jane Smith"
-                required
-              />
-              <span class="contact-form__error" id="cf-name-error" role="alert"></span>
-            </div>
-            <div class="contact-form__field">
-              <label class="contact-form__label" for="cf-email">Email Address <span aria-hidden="true">*</span></label>
-              <input
-                class="contact-form__input"
-                type="email"
-                id="cf-email"
-                name="email"
-                autocomplete="email"
-                placeholder="jane@yourcompany.com"
-                required
-              />
-              <span class="contact-form__error" id="cf-email-error" role="alert"></span>
-            </div>
-          </div>
-
-          <div class="contact-form__field">
-            <label class="contact-form__label" for="cf-company">Business / Company <span class="contact-form__optional">(optional)</span></label>
-            <input
-              class="contact-form__input"
-              type="text"
-              id="cf-company"
-              name="company"
-              autocomplete="organization"
-              placeholder="Sunrise Bakery"
-            />
-          </div>
-
-          <div class="contact-form__field">
-            <label class="contact-form__label" for="cf-message">Tell Us About Your Project <span aria-hidden="true">*</span></label>
-            <textarea
-              class="contact-form__input contact-form__textarea"
-              id="cf-message"
-              name="message"
-              rows="5"
-              placeholder="We're a local plumbing company looking for a new website that generates leads..."
-              required
-            ></textarea>
-            <span class="contact-form__error" id="cf-message-error" role="alert"></span>
-          </div>
-
-          <div class="contact-form__status contact-form__status--success" id="cf-success" role="status" aria-live="polite" hidden>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Message sent! We'll be in touch within one business day.
-          </div>
-          <div class="contact-form__status contact-form__status--error" id="cf-error" role="alert" aria-live="assertive" hidden>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v5M10 14v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            <span id="cf-error-text">Something went wrong. Please try again.</span>
-          </div>
-
-          <button class="btn btn--primary btn--large contact-form__submit" type="submit" id="cf-submit">
-            <span class="contact-form__submit-label">Send Message</span>
-            <span class="contact-form__submit-spinner" aria-hidden="true"></span>
-            <svg class="contact-form__submit-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </form>
-
-      </div>
-    </div>
-  </section>
-
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
@@ -487,7 +398,7 @@
           <ul class="footer__col-links">
             <li><a href="#work">Our Work</a></li>
             <li><a href="#process">Our Process</a></li>
-            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="letsbuild.html">Contact Us</a></li>
           </ul>
         </div>
 
@@ -495,7 +406,7 @@
         <div class="footer__col">
           <h4 class="footer__col-title">Get Started</h4>
           <p class="footer__col-desc">Ready to grow your business online? Let's have a conversation.</p>
-          <a href="#contact" class="btn btn--primary footer__cta">Start a Project</a>
+          <a href="letsbuild.html" class="btn btn--primary footer__cta">Start a Project</a>
         </div>
 
       </div>
@@ -515,6 +426,5 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
   <script src="main.js"></script>
-  <script type="module" src="supabaseClient.js"></script>
 </body>
 </html>
