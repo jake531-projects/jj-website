@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J&J Designs — Web Design & SEO for Small Businesses</title>
+  <meta name="description" content="J&J Designs builds high-performance websites that help small businesses grow online. Web Design, Development & SEO." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Anti-flicker: set theme before first paint -->
+  <script>
+    (function(){var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})();
+  </script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <canvas class="cursor-trail" id="cursorTrail"></canvas>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__bar"></div>
+    <div class="preloader__text">
+      <span class="logo-mark">J&J</span><span class="logo-sub">Designs</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav__logo" id="navLogo">
+      <span class="logo-mark">J&J</span><span class="logo-sub">Designs</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#work" class="nav__link">Work</a></li>
+      <li><a href="#services" class="nav__link">Services</a></li>
+      <li><a href="#process" class="nav__link">Process</a></li>
+      <li><a href="#contact" class="nav__link nav__link--cta">Let's Talk</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="theme-toggle__sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="theme-toggle__moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#work" class="mobile-menu__link">Work</a></li>
+      <li><a href="#services" class="mobile-menu__link">Services</a></li>
+      <li><a href="#process" class="mobile-menu__link">Process</a></li>
+      <li><a href="#contact" class="mobile-menu__link">Let's Talk</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+      <canvas class="hero__wave" id="waveCanvas"></canvas>
+      <div class="hero__grain"></div>
+    </div>
+    <div class="hero__content">
+      <div class="hero__badge">Web Design for Small Business</div>
+      <h1 class="hero__headline" id="heroHeadline">
+        <span class="hl"><span class="hl-inner">We Build Websites</span></span>
+        <span class="hl"><span class="hl-inner">That Actually</span></span>
+        <span class="hl"><span class="hl-inner"><em>Convert.</em></span></span>
+      </h1>
+      <p class="hero__sub" id="heroSub">
+        J&J Designs crafts fast, beautiful, search-optimized websites that turn your visitors into customers — built and launched in as little as 7 days.
+      </p>
+      <div class="hero__actions" id="heroActions">
+        <a href="#contact" class="btn btn--primary magnetic">Start Your Project</a>
+        <a href="#work" class="btn btn--ghost">See Our Work <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <div class="hero__scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__content">
+        <span>Web Design</span><span class="dot">·</span>
+        <span>Development</span><span class="dot">·</span>
+        <span>SEO & Performance</span><span class="dot">·</span>
+        <span>Brand Identity</span><span class="dot">·</span>
+        <span>E-commerce</span><span class="dot">·</span>
+        <span>Conversions</span><span class="dot">·</span>
+        <span>Fast Delivery</span><span class="dot">·</span>
+        <span>Results-Driven</span><span class="dot">·</span>
+        <span>Web Design</span><span class="dot">·</span>
+        <span>Development</span><span class="dot">·</span>
+        <span>SEO & Performance</span><span class="dot">·</span>
+        <span>Brand Identity</span><span class="dot">·</span>
+        <span>E-commerce</span><span class="dot">·</span>
+        <span>Conversions</span><span class="dot">·</span>
+        <span>Fast Delivery</span><span class="dot">·</span>
+        <span>Results-Driven</span><span class="dot">·</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section class="services section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">What We Do</span>
+        <h2 class="section-title reveal-text">Our Services</h2>
+        <p class="section-desc">Everything your small business needs to dominate online.</p>
+      </div>
+      <div class="services__grid">
+
+        <div class="service-card" data-index="01">
+          <div class="service-card__icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 10h28" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="6" cy="7" r="1" fill="currentColor"/>
+              <circle cx="10" cy="7" r="1" fill="currentColor"/>
+              <circle cx="14" cy="7" r="1" fill="currentColor"/>
+              <path d="M8 28h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M16 24v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="service-card__title">Web Design &amp; Development</h3>
+          <p class="service-card__desc">Custom-coded websites that look stunning on every device. No templates, no page builders — just clean, fast, hand-crafted code that represents your brand perfectly.</p>
+          <ul class="service-card__list">
+            <li>Custom responsive design</li>
+            <li>Mobile-first development</li>
+            <li>Lightning-fast load times</li>
+            <li>CMS integration (if needed)</li>
+          </ul>
+          <a href="#contact" class="service-card__link">Get a Quote <span>→</span></a>
+        </div>
+
+        <div class="service-card service-card--accent" data-index="02">
+          <div class="service-card__icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M16 4C16 4 10 10 10 16C10 22 16 28 16 28" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M16 4C16 4 22 10 22 16C22 22 16 28 16 28" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4 16h24" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M5.5 11h21M5.5 21h21" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="service-card__title">SEO &amp; Performance</h3>
+          <p class="service-card__desc">Get found by customers who are already searching for your services. We optimize your site to rank higher on Google and load faster than your competitors.</p>
+          <ul class="service-card__list">
+            <li>On-page SEO optimization</li>
+            <li>Google Business Profile setup</li>
+            <li>Core Web Vitals tuning</li>
+            <li>Monthly ranking reports</li>
+          </ul>
+          <a href="#contact" class="service-card__link">Get a Quote <span>→</span></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Work / Portfolio -->
+  <section class="work section" id="work">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Selected Work</span>
+        <h2 class="section-title reveal-text">Our Projects</h2>
+        <p class="section-desc">A look at some of the businesses we've helped grow.</p>
+      </div>
+      <div class="work__grid">
+
+        <div class="work-card" data-color="#E8923A">
+          <div class="work-card__image" style="background: linear-gradient(135deg, #E8923A 0%, #F5C842 100%);">
+            <div class="work-card__mockup">
+              <div class="mockup-bar"></div>
+              <div class="mockup-lines">
+                <span></span><span></span><span></span>
+                <span class="mockup-img"></span>
+                <span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="work-card__info">
+            <span class="work-card__cat">Local Business · Web Design</span>
+            <h3 class="work-card__title">Sunrise Bakery</h3>
+            <p class="work-card__desc">A warm, inviting website with online ordering that doubled in-store and delivery sales within 60 days.</p>
+            <div class="work-card__tags">
+              <span>Web Design</span><span>Development</span><span>SEO</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" data-color="#2BBFB3">
+          <div class="work-card__image" style="background: linear-gradient(135deg, #1A8F85 0%, #2BBFB3 100%);">
+            <div class="work-card__mockup">
+              <div class="mockup-bar"></div>
+              <div class="mockup-lines">
+                <span></span><span></span><span></span>
+                <span class="mockup-img"></span>
+                <span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="work-card__info">
+            <span class="work-card__cat">Service Business · Lead Generation</span>
+            <h3 class="work-card__title">Peak Plumbing Co.</h3>
+            <p class="work-card__desc">A high-converting lead-gen site that ranks #1 locally for "emergency plumber" — now their main source of new customers.</p>
+            <div class="work-card__tags">
+              <span>Web Design</span><span>SEO</span><span>Performance</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" data-color="#6B8F5E">
+          <div class="work-card__image" style="background: linear-gradient(135deg, #4A6741 0%, #7BAF6D 100%);">
+            <div class="work-card__mockup">
+              <div class="mockup-bar"></div>
+              <div class="mockup-lines">
+                <span></span><span></span><span></span>
+                <span class="mockup-img"></span>
+                <span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="work-card__info">
+            <span class="work-card__cat">E-commerce · Brand</span>
+            <h3 class="work-card__title">Verdant Apparel</h3>
+            <p class="work-card__desc">A sustainability-focused e-commerce storefront that launched to $40k in first-month revenue with a 4.2% conversion rate.</p>
+            <div class="work-card__tags">
+              <span>Web Design</span><span>E-commerce</span><span>Branding</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process section" id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">How It Works</span>
+        <h2 class="section-title reveal-text">Simple Process,<br />Serious Results.</h2>
+      </div>
+      <div class="process__steps">
+
+        <div class="process-step">
+          <div class="process-step__number">01</div>
+          <div class="process-step__body">
+            <h3 class="process-step__title">Discovery Call</h3>
+            <p class="process-step__desc">A quick 30-minute call to understand your business, goals, and what success looks like. We ask the right questions so we can build the right thing.</p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-step__number">02</div>
+          <div class="process-step__body">
+            <h3 class="process-step__title">Design &amp; Build</h3>
+            <p class="process-step__desc">We design and develop your site, keeping you in the loop every step. Your feedback shapes the outcome — no surprises, just great work delivered fast.</p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-step__number">03</div>
+          <div class="process-step__body">
+            <h3 class="process-step__title">Launch &amp; Grow</h3>
+            <p class="process-step__desc">We launch your site and hand you the keys — with training, SEO set up, and ongoing support so you keep growing long after launch day.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats section">
+    <div class="container">
+      <div class="stats__grid">
+        <div class="stat">
+          <span class="stat__number" data-target="50">0</span><span class="stat__plus">+</span>
+          <span class="stat__label">Projects Delivered</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number" data-target="100">0</span><span class="stat__plus">%</span>
+          <span class="stat__label">Client Satisfaction</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number" data-target="7">0</span><span class="stat__plus">-Day</span>
+          <span class="stat__label">Average Turnaround</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number" data-target="3">0</span><span class="stat__plus">x</span>
+          <span class="stat__label">Average Traffic Growth</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Client Stories</span>
+        <h2 class="section-title reveal-text">Don't Take Our Word For It.</h2>
+      </div>
+      <div class="testimonials__grid">
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <blockquote class="testimonial-card__quote">
+            "J&J Designs completely transformed our online presence. We went from invisible on Google to fully booked within a month. The site looks incredible on every device."
+          </blockquote>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">S</div>
+            <div>
+              <strong>Sarah M.</strong>
+              <span>Owner, Sunrise Bakery</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <blockquote class="testimonial-card__quote">
+            "Our phone hasn't stopped ringing since they launched our new site. We rank number one for every search that matters to our business. Best investment we've made."
+          </blockquote>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">M</div>
+            <div>
+              <strong>Mike T.</strong>
+              <span>Owner, Peak Plumbing Co.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Contact -->
+  <section class="cta section" id="contact">
+    <div class="cta__bg">
+      <div class="cta__orb cta__orb--1"></div>
+      <div class="cta__orb cta__orb--2"></div>
+    </div>
+    <div class="container">
+      <div class="cta__content cta__content--wide">
+        <span class="section-label">Ready to Grow?</span>
+        <h2 class="cta__title reveal-text">Let's Build Something<br />That Works.</h2>
+        <p class="cta__sub">No commitment. No pressure. Just a conversation about what's possible for your business.</p>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="contact-form__row">
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="cf-name">Your Name <span aria-hidden="true">*</span></label>
+              <input
+                class="contact-form__input"
+                type="text"
+                id="cf-name"
+                name="name"
+                autocomplete="name"
+                placeholder="Jane Smith"
+                required
+              />
+              <span class="contact-form__error" id="cf-name-error" role="alert"></span>
+            </div>
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="cf-email">Email Address <span aria-hidden="true">*</span></label>
+              <input
+                class="contact-form__input"
+                type="email"
+                id="cf-email"
+                name="email"
+                autocomplete="email"
+                placeholder="jane@yourcompany.com"
+                required
+              />
+              <span class="contact-form__error" id="cf-email-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="contact-form__field">
+            <label class="contact-form__label" for="cf-company">Business / Company <span class="contact-form__optional">(optional)</span></label>
+            <input
+              class="contact-form__input"
+              type="text"
+              id="cf-company"
+              name="company"
+              autocomplete="organization"
+              placeholder="Sunrise Bakery"
+            />
+          </div>
+
+          <div class="contact-form__field">
+            <label class="contact-form__label" for="cf-message">Tell Us About Your Project <span aria-hidden="true">*</span></label>
+            <textarea
+              class="contact-form__input contact-form__textarea"
+              id="cf-message"
+              name="message"
+              rows="5"
+              placeholder="We're a local plumbing company looking for a new website that generates leads..."
+              required
+            ></textarea>
+            <span class="contact-form__error" id="cf-message-error" role="alert"></span>
+          </div>
+
+          <div class="contact-form__status contact-form__status--success" id="cf-success" role="status" aria-live="polite" hidden>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Message sent! We'll be in touch within one business day.
+          </div>
+          <div class="contact-form__status contact-form__status--error" id="cf-error" role="alert" aria-live="assertive" hidden>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v5M10 14v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span id="cf-error-text">Something went wrong. Please try again.</span>
+          </div>
+
+          <button class="btn btn--primary btn--large contact-form__submit" type="submit" id="cf-submit">
+            <span class="contact-form__submit-label">Send Message</span>
+            <span class="contact-form__submit-spinner" aria-hidden="true"></span>
+            <svg class="contact-form__submit-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__main">
+
+        <!-- Brand Column -->
+        <div class="footer__brand">
+          <a href="#" class="nav__logo footer__logo">
+            <span class="logo-mark">J&J</span><span class="logo-sub">Designs</span>
+          </a>
+          <p class="footer__tagline">We build high-performance websites that help small businesses grow, convert, and stand out online.</p>
+          <a href="mailto:hello@jjdesigns.co" class="footer__email">hello@jjdesigns.co</a>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Twitter / X">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Services Column -->
+        <div class="footer__col">
+          <h4 class="footer__col-title">Services</h4>
+          <ul class="footer__col-links">
+            <li><a href="#services">Web Design</a></li>
+            <li><a href="#services">Development</a></li>
+            <li><a href="#services">SEO & Performance</a></li>
+            <li><a href="#services">Brand Identity</a></li>
+            <li><a href="#services">E-commerce</a></li>
+          </ul>
+        </div>
+
+        <!-- Company Column -->
+        <div class="footer__col">
+          <h4 class="footer__col-title">Company</h4>
+          <ul class="footer__col-links">
+            <li><a href="#work">Our Work</a></li>
+            <li><a href="#process">Our Process</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="footer__col">
+          <h4 class="footer__col-title">Get Started</h4>
+          <p class="footer__col-desc">Ready to grow your business online? Let's have a conversation.</p>
+          <a href="#contact" class="btn btn--primary footer__cta">Start a Project</a>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2025 J&J Designs. All rights reserved.</span>
+        <div class="footer__bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
