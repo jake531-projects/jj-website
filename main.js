@@ -985,18 +985,13 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     };
 
     try {
-      const res  = await fetch('/api/contact', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify(payload),
-      });
-      const data = await res.json();
+      const { submitContact } = await import('./supabaseClient.js');
+      const data = await submitContact(payload);
 
-      if (res.ok && data.success) {
+      if (data.success) {
         showSuccess();
       } else {
-        const msg = data.errors ? data.errors.join(' ') : (data.error || 'Something went wrong.');
-        showError(msg);
+        showError(data.error || 'Something went wrong.');
       }
     } catch (_err) {
       showError('Network error. Please check your connection and try again.');
