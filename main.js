@@ -1005,3 +1005,105 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 })();
+
+/* === BUTTON INTERACTIONS === */
+(function initButtonSystem() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- 1. Random Variant Assignment ---- */
+  if (!prefersReducedMotion) {
+    const variants = ['btn--variant-shimmer', 'btn--variant-glow', 'btn--variant-lift'];
+    // All .btn EXCEPT .btn--large (those get the dedicated CTA pulse instead)
+    document.querySelectorAll('.btn:not(.btn--large)').forEach(btn => {
+      const variant = variants[Math.floor(Math.random() * variants.length)];
+      btn.classList.add(variant);
+    });
+  }
+
+  /* ---- 2. Ripple on Click ---- */
+  if (!prefersReducedMotion) {
+    document.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest('.btn');
+      if (!btn) return;
+
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const size = Math.max(rect.width, rect.height) * 2;
+
+      const ripple = document.createElement('span');
+      ripple.className = 'btn-ripple';
+      ripple.style.width = size + 'px';
+      ripple.style.height = size + 'px';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+
+      btn.appendChild(ripple);
+
+      // Clean up after animation finishes
+      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+      // Fallback timeout in case animationend doesn't fire
+      setTimeout(() => { if (ripple.parentNode) ripple.remove(); }, 550);
+    });
+  }
+
+  /* ---- 3. Enhanced Magnetic for .btn--primary ---- */
+  if (!prefersReducedMotion) {
+    // Skip on touch/coarse-pointer devices
+    const isTouch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window);
+    if (!isTouch) {
+      const MAX_X = 6;
+      const MAX_Y = 4;
+
+      document.querySelectorAll('.btn--primary').forEach(btn => {
+        // Ensure it has the magnetic class for the cursor system too
+        if (!btn.classList.contains('magnetic')) {
+          btn.classList.add('magnetic');
+        }
+
+        let animFrame = null;
+        let targetX = 0, targetY = 0;
+        let currentX = 0, currentY = 0;
+
+        function lerp(a, b, t) { return a + (b - a) * t; }
+
+        function animate() {
+          currentX = lerp(currentX, targetX, 0.15);
+          currentY = lerp(currentY, targetY, 0.15);
+
+          // Compose with any existing scale/translateY from hover states
+          // We apply magnetic offset as an additive translation
+          btn.style.transform = `translate(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px)`;
+
+          if (Math.abs(currentX - targetX) > 0.1 || Math.abs(currentY - targetY) > 0.1) {
+            animFrame = requestAnimationFrame(animate);
+          } else {
+            animFrame = null;
+          }
+        }
+
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = e.clientX - cx;
+          const dy = e.clientY - cy;
+          const halfW = rect.width / 2;
+          const halfH = rect.height / 2;
+
+          // Normalize to ±1 range, clamp
+          targetX = Math.max(-MAX_X, Math.min(MAX_X, (dx / halfW) * MAX_X));
+          targetY = Math.max(-MAX_Y, Math.min(MAX_Y, (dy / halfH) * MAX_Y));
+
+          if (!animFrame) animFrame = requestAnimationFrame(animate);
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          targetX = 0;
+          targetY = 0;
+          if (!animFrame) animFrame = requestAnimationFrame(animate);
+        });
+      });
+    }
+  }
+})();

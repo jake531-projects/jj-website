@@ -21,6 +21,258 @@
 </head>
 <body>
 
+  <!-- Intro Animation Overlay & Styles -->
+  <style>
+    body.intro-active { overflow: hidden; }
+    body.intro-active > *:not(#introAnimation):not(script):not(style) { opacity: 0 !important; pointer-events: none !important; }
+    
+    #introAnimation {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      z-index: 9999; background: #0a0c0f; color: #fff;
+      font-family: 'Inter', sans-serif; display: flex;
+      justify-content: center; align-items: center; overflow: hidden;
+    }
+    .intro-skip {
+      position: absolute; top: 24px; right: 24px; z-index: 100;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7); padding: 8px 16px; border-radius: 20px;
+      font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.3s ease;
+    }
+    .intro-skip:hover { background: rgba(255,255,255,0.2); color: #fff; }
+    
+    .intro-content { position: relative; width: 100%; height: 100%; }
+    
+    /* Phase 1: Code */
+    .intro-code-wrapper {
+      position: absolute; width: 60%; left: 20%; top: 50%; transform: translateY(-50%);
+      font-family: 'Fira Code', 'Courier New', monospace; font-size: clamp(14px, 1.5vw, 18px);
+      line-height: 1.6; z-index: 5;
+    }
+    @media (max-width: 768px) { .intro-code-wrapper { width: 85%; left: 7.5%; } }
+    .c-line { white-space: pre; overflow: hidden; width: 0; display: block; position: relative;}
+    .c-tag { color: #569CD6; } .c-attr { color: #9CDCFE; } .c-val { color: #CE9178; } .c-comment { color: #6A9955; font-style: italic; }
+    .into-cursor-base {
+      display: inline-block; width: 8px; height: 1.1em; background: #fff;
+      vertical-align: middle; animation: blink 1s step-end infinite; margin-left: 2px;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* Phase 2: Wireframe / Color Replica */
+    .intro-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0;
+    }
+    .intro-wf-layer, .intro-color-layer {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2;
+      padding: 8rem 2rem 4rem;
+    }
+    .intro-color-layer { z-index: 3; clip-path: inset(0 100% 0 0); }
+    .wf-el, .cl-el { position: relative; }
+    .wf-el { opacity: 0; transform: translateY(20px); }
+
+    /* Nav replica — fixed at top like real nav */
+    .intro-nav-replica {
+      position: absolute; top: 0; left: 0; right: 0;
+      display: flex; align-items: center;
+      padding: 1.5rem 2.5rem;
+      z-index: 10;
+    }
+    .intro-nav-logo {
+      display: flex; align-items: baseline; gap: 0.45rem;
+    }
+    .intro-nav-logo-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 600; font-style: italic;
+      line-height: 1; letter-spacing: -0.01em;
+    }
+    .intro-nav-logo-sub {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .intro-nav-links {
+      display: flex; align-items: center; gap: 2.5rem;
+      margin-left: auto; margin-right: 1.5rem;
+    }
+    .intro-nav-links span {
+      font-size: 0.85rem; font-weight: 500;
+      font-family: 'Inter', sans-serif;
+    }
+    .intro-nav-cta {
+      padding: 0.5rem 1.25rem;
+      border-radius: 100px;
+      font-size: 0.85rem; font-weight: 500;
+      font-family: 'Inter', sans-serif;
+    }
+    @media (max-width: 768px) {
+      .intro-nav-links { display: none; }
+    }
+
+    /* Hero content replica — matches .hero + .hero__content exactly */
+    .hero-replica {
+      text-align: center; max-width: 960px; width: 100%;
+    }
+    .hero-replica-badge {
+      display: inline-block;
+      padding: 0.45rem 1.2rem;
+      border-radius: 100px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+    .hero-replica-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 400; line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+    .hero-replica-line { display: block; line-height: 1.15; }
+    .hero-replica-em {
+      font-style: italic;
+    }
+    .hero-replica-p {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.12rem);
+      max-width: 520px; margin: 0 auto 3rem;
+      line-height: 1.75;
+    }
+    .hero-replica-actions {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1.25rem; flex-wrap: wrap;
+    }
+    .hero-replica-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem; border-radius: 100px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .wf-ghost { color: transparent !important; -webkit-text-stroke: 1px rgba(255,255,255,0.25); }
+    .wf-ghost-btn { border: 1px solid rgba(255,255,255,0.2); }
+    .wf-ghost-sub { -webkit-text-stroke: 1px rgba(255,255,255,0.15); }
+
+    /* Phase 4: Fake Cursor */
+    .intro-fake-pointer {
+      position: absolute; top: 0; left: 0; pointer-events: none; z-index: 10000;
+      opacity: 0; will-change: transform;
+    }
+    .fc-dot {
+      width: 28px; height: 28px; background: rgba(255,255,255,0.9); border: 2px solid #ddd;
+      border-radius: 50%; box-shadow: 0 8px 24px rgba(0,0,0,0.4); transition: transform 0.15s ease-out;
+    }
+    .intro-fake-pointer.clicking .fc-dot { transform: scale(0.7); background: #fff; border-color:#fff;}
+    .fc-label {
+      position: absolute; top: 35px; left: 15px; background: #fff; color: #000;
+      font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 4px;
+      text-transform: uppercase; letter-spacing: 0.5px; opacity: 0; transform: translateY(-5px);
+      transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-family: 'Inter', sans-serif;
+    }
+    .intro-fake-pointer.show-label .fc-label { opacity: 1; transform: translateY(0); }
+    .fc-ripple {
+      position: absolute; top: 14px; left: 14px; width: 0; height: 0;
+      background: rgba(255,255,255,0.6); border-radius: 50%; transform: translate(-50%, -50%); opacity: 0;
+    }
+  </style>
+
+  <div id="introAnimation">
+    <button id="introSkip" class="intro-skip">Skip Intro</button>
+
+    <div class="intro-content">
+      <div id="introCodeWrapper" class="intro-code-wrapper">
+        <div class="c-line"><span class="c-tag">&lt;main</span> <span class="c-attr">id=</span><span class="c-val">"app"</span><span class="c-tag">&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;<span class="c-tag">&lt;header</span> <span class="c-attr">class=</span><span class="c-val">"nav"</span><span class="c-tag">&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-tag">&lt;div</span> <span class="c-attr">class=</span><span class="c-val">"logo"</span><span class="c-tag">&gt;</span>J&amp;J Designs<span class="c-tag">&lt;/div&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-tag">&lt;nav</span> <span class="c-attr">class=</span><span class="c-val">"links"</span><span class="c-tag">&gt;</span><span class="c-comment">&lt;!-- navigation --&gt;</span><span class="c-tag">&lt;/nav&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;<span class="c-tag">&lt;/header&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;<span class="c-tag">&lt;section</span> <span class="c-attr">class=</span><span class="c-val">"hero"</span><span class="c-tag">&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-tag">&lt;h1&gt;</span>We Build Websites<span class="c-tag">&lt;/h1&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-tag">&lt;h2&gt;</span>That Actually Convert.<span class="c-tag">&lt;/h2&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-tag">&lt;button</span> <span class="c-attr">class=</span><span class="c-val">"cta"</span><span class="c-tag">&gt;</span>Start Your Project<span class="c-tag">&lt;/button&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;<span class="c-tag">&lt;/section&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;<span class="c-comment">&lt;!-- Initializing Layout Grid --&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;<span class="c-tag">&lt;div</span> <span class="c-attr">class=</span><span class="c-val">"grid-container"</span><span class="c-tag">&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-tag">&lt;div</span> <span class="c-attr">class=</span><span class="c-val">"card"</span><span class="c-tag">&gt;&lt;/div&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-tag">&lt;div</span> <span class="c-attr">class=</span><span class="c-val">"card"</span><span class="c-tag">&gt;&lt;/div&gt;</span></div>
+        <div class="c-line">&nbsp;&nbsp;<span class="c-tag">&lt;/div&gt;</span></div>
+        <div class="c-line"><span class="c-tag">&lt;/main&gt;</span></div>
+      </div>
+
+      <div id="introCanvas" class="intro-canvas">
+        <!-- WIREFRAME LAYER -->
+        <div class="intro-wf-layer">
+          <div class="intro-nav-replica wf-el">
+            <div class="intro-nav-logo">
+              <span class="intro-nav-logo-mark wf-ghost">J&J</span>
+              <span class="intro-nav-logo-sub wf-ghost">Designs</span>
+            </div>
+            <div class="intro-nav-links">
+              <span class="wf-ghost">Work</span>
+              <span class="wf-ghost">Services</span>
+              <span class="wf-ghost">Process</span>
+              <span class="intro-nav-cta wf-ghost-btn wf-ghost">Let's Talk</span>
+            </div>
+          </div>
+          <div class="hero-replica">
+            <div class="wf-el hero-replica-badge wf-ghost-btn wf-ghost">Web Design for Small Business</div>
+            <h1 class="wf-el hero-replica-h1 wf-ghost">
+              <span class="hero-replica-line">We Build Websites</span>
+              <span class="hero-replica-line">That Actually</span>
+              <span class="hero-replica-line"><em class="hero-replica-em">Convert.</em></span>
+            </h1>
+            <p class="wf-el hero-replica-p wf-ghost wf-ghost-sub">J&J Designs crafts fast, beautiful, search-optimized websites that turn your visitors into customers — built and launched in as little as 7 days.</p>
+            <div class="wf-el hero-replica-actions">
+              <div class="hero-replica-btn wf-ghost-btn wf-ghost">Start Your Project</div>
+              <div class="hero-replica-btn wf-ghost-btn wf-ghost">See Our Work <span>→</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLOR LAYER — pixel-matches the real hero -->
+        <div id="introColor" class="intro-color-layer">
+          <div class="intro-nav-replica">
+            <div class="intro-nav-logo">
+              <span class="intro-nav-logo-mark" style="color: #F0F4F8;">J&J</span>
+              <span class="intro-nav-logo-sub" style="color: #708090;">Designs</span>
+            </div>
+            <div class="intro-nav-links">
+              <span style="color: #708090;">Work</span>
+              <span style="color: #708090;">Services</span>
+              <span style="color: #708090;">Process</span>
+              <span class="intro-nav-cta" style="border: 1px solid rgba(255,255,255,0.07); color: #F0F4F8;">Let's Talk</span>
+            </div>
+          </div>
+          <div class="hero-replica">
+            <div class="cl-el hero-replica-badge" style="border: 1px solid rgba(255,255,255,0.07); color: #708090;">Web Design for Small Business</div>
+            <h1 class="cl-el hero-replica-h1" style="color: #F0F4F8;">
+              <span class="hero-replica-line">We Build Websites</span>
+              <span class="hero-replica-line">That Actually</span>
+              <span class="hero-replica-line"><em class="hero-replica-em" style="color: #D4A843;">Convert.</em></span>
+            </h1>
+            <p class="cl-el hero-replica-p" style="color: #708090;">J&J Designs crafts fast, beautiful, search-optimized websites that turn your visitors into customers — built and launched in as little as 7 days.</p>
+            <div class="cl-el hero-replica-actions">
+              <div id="clBtn" class="hero-replica-btn" style="background: #4682B4; color: #fff; box-shadow: 0 0 30px rgba(70,130,180,0.18); cursor: pointer;">Start Your Project</div>
+              <div class="hero-replica-btn" style="border: 1px solid rgba(255,255,255,0.07); color: #708090;">See Our Work <span>→</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="introFakePointer" class="intro-fake-pointer">
+      <div class="fc-dot"></div>
+      <div id="fcLabel" class="fc-label"></div>
+      <div id="fcRipple" class="fc-ripple"></div>
+    </div>
+  </div>
+
+  <script>
+    document.body.classList.add('intro-active');
+  </script>
+
   <!-- Custom Cursor -->
   <div class="cursor-dot" id="cursorDot"></div>
   <canvas class="cursor-trail" id="cursorTrail"></canvas>
@@ -39,10 +291,10 @@
       <span class="logo-mark">J&J</span><span class="logo-sub">Designs</span>
     </a>
     <ul class="nav__links">
-      <li><a href="#work" class="nav__link">Work</a></li>
-      <li><a href="#services" class="nav__link">Services</a></li>
-      <li><a href="#process" class="nav__link">Process</a></li>
-      <li><a href="letsbuild.html" class="nav__link nav__link--cta">Let's Talk</a></li>
+      <li><a href="#work" class="nav__link nav__link--roll"><span class="roll-wrap"><span class="roll-text">Work</span><span class="roll-text roll-text--alt">Work</span></span></a></li>
+      <li><a href="#services" class="nav__link nav__link--roll"><span class="roll-wrap"><span class="roll-text">Services</span><span class="roll-text roll-text--alt">Services</span></span></a></li>
+      <li><a href="#process" class="nav__link nav__link--roll"><span class="roll-wrap"><span class="roll-text">Process</span><span class="roll-text roll-text--alt">Process</span></span></a></li>
+      <li><a href="letsbuild.html" class="nav__link nav__link--cta"><span class="cta-text">Let's Talk</span></a></li>
     </ul>
     <div class="nav__actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
@@ -118,9 +370,10 @@
     </div>
   </div>
 
-  <!-- Services -->
-  <section class="services section" id="services">
-    <div class="container">
+  <!-- Services — Interactive Liquid Glass + Particles -->
+  <section class="services section services--immersive" id="services">
+    <div class="services-animation" id="servicesAnimation"></div>
+    <div class="container services-content">
       <div class="section-header">
         <span class="section-label">What We Do</span>
         <h2 class="section-title reveal-text">Our Services</h2>
@@ -426,5 +679,261 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
   <script src="main.js"></script>
+  <script src="glass-particles.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const skipBtn = document.getElementById('introSkip');
+        const introOverlay = document.getElementById('introAnimation');
+        
+        // Find elements to fade in later
+        const children = Array.from(document.body.children).filter(el => 
+            el.tagName !== 'SCRIPT' && 
+            el.tagName !== 'STYLE' && 
+            el.id !== 'introAnimation' &&
+            !el.classList.contains('cursor-dot') &&
+            !el.classList.contains('cursor-trail')
+        );
+
+        let timeline = null;
+
+        function revealRealSite(immediate = false) {
+            if(timeline && !immediate) timeline.kill();
+            
+            if(introOverlay) introOverlay.style.display = 'none';
+            document.body.classList.remove('intro-active');
+            
+            if(immediate) {
+                gsap.set(children, { opacity: 1 });
+            } else {
+                gsap.set(children, { opacity: 0 }); // guarantee hidden
+                gsap.fromTo(children, 
+                    { opacity: 0 }, 
+                    { opacity: 1, duration: 1.0, stagger: 0.05, ease: 'power2.inOut', onStart: () => {
+                        if(typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+                    }}
+                );
+                const mainElements = [document.querySelector('.hero'), document.querySelector('.services')].filter(Boolean);
+                if(mainElements.length) {
+                    gsap.fromTo(mainElements, 
+                        { scale: 1.02, y: 10 }, 
+                        { scale: 1, y: 0, duration: 2, ease: 'power2.out' }
+                    );
+                }
+            }
+            document.body.style.overflow = '';
+        }
+
+        if (prefersReducedMotion) {
+            revealRealSite(true);
+            return;
+        }
+
+        if(skipBtn) {
+            skipBtn.addEventListener('click', () => {
+                if(timeline) timeline.kill();
+                gsap.to('#introAnimation', {
+                    opacity: 0, duration: 0.5, onComplete: () => revealRealSite(false)
+                });
+            });
+        }
+
+        timeline = gsap.timeline({
+            onComplete: () => {
+                if(introOverlay) introOverlay.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+
+        // ============================
+        // PHASE 1: Code Appears
+        // ============================
+        const cLines = document.querySelectorAll('.c-line');
+        const CursorBase = '<div class="into-cursor-base"></div>';
+        
+        gsap.set(cLines, { width: 0 });
+        
+        let currentTime = 0;
+        const codeDuration = 2.5 / Math.max(cLines.length, 1);
+        
+        cLines.forEach((line, index) => {
+            timeline.add(() => {
+                if(index > 0) {
+                   const prevCursor = cLines[index-1].querySelector('.into-cursor-base');
+                   if(prevCursor) prevCursor.remove();
+                }
+                line.innerHTML += CursorBase;
+            }, currentTime);
+            
+            timeline.to(line, {
+                width: '100%',
+                duration: codeDuration,
+                ease: 'none'
+            }, currentTime);
+
+            currentTime += codeDuration;
+        });
+
+        timeline.add(() => {
+            const lastCursor = document.querySelector('.into-cursor-base');
+            if(lastCursor) lastCursor.remove();
+        }, currentTime + 0.1);
+
+        // ============================
+        // PHASE 2: Transform to Wireframe
+        // ============================
+        timeline.to('#introCodeWrapper', {
+            opacity: 0,
+            duration: 0.5,
+            ease: 'power2.inOut'
+        }, currentTime + 0.1);
+
+        timeline.to('#introCanvas', {
+            opacity: 1,
+            duration: 0.5
+        }, currentTime + 0.1);
+
+        timeline.to('.wf-el', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            stagger: 0.08,
+            ease: 'elastic.out(1, 0.5)'
+        }, currentTime + 0.3);
+
+        // ============================
+        // PHASE 3: Color Sweeps In
+        // ============================
+        const p3Time = currentTime + 2.5;
+        timeline.to('#introColor', {
+            clipPath: 'inset(0 0% 0 0)',
+            duration: 1.6,
+            ease: 'power3.inOut'
+        }, p3Time);
+
+        timeline.to('.intro-wf-layer', {
+            opacity: 0,
+            duration: 0.5
+        }, p3Time + 1.2);
+
+        // ============================
+        // PHASE 4: Cursor Interaction
+        // ============================
+        const fc = document.getElementById('introFakePointer');
+        const fcl = document.getElementById('fcLabel');
+        const fcr = document.getElementById('fcRipple');
+        const clBtn = document.getElementById('clBtn');
+
+        const p4Time = p3Time + 2.0;
+        
+        timeline.set(fc, { x: window.innerWidth * 0.9, y: window.innerHeight * 0.9 }, p4Time);
+        timeline.to(fc, { opacity: 1, duration: 0.3 }, p4Time);
+
+        // Move to button
+        timeline.to(fc, {
+            x: () => clBtn.getBoundingClientRect().left + clBtn.offsetWidth / 2,
+            y: () => clBtn.getBoundingClientRect().top + clBtn.offsetHeight / 2,
+            duration: 0.8,
+            ease: 'power2.inOut',
+            onComplete: () => {
+                 fcl.innerText = 'click';
+                 fc.classList.add('show-label');
+            }
+        }, p4Time + 0.1);
+
+        // Click
+        timeline.add(() => fc.classList.add('clicking'), p4Time + 0.9)
+          .to(clBtn, { scale: 0.95, duration: 0.1 }, p4Time + 0.9)
+          .add(() => {
+              gsap.fromTo(fcr, 
+                  { opacity: 1, width: 0, height: 0 }, 
+                  { opacity: 0, width: 80, height: 80, duration: 0.4 }
+              );
+          }, p4Time + 0.9)
+          .to(clBtn, { scale: 1, duration: 0.1 }, p4Time + 1.0)
+          .add(() => {
+              fc.classList.remove('clicking');
+              fc.classList.remove('show-label');
+          }, p4Time + 1.1);
+
+        // ============================
+        // PHASE 5: Seamless Reveal
+        // ============================
+        const p5Time = p4Time + 1.6;
+
+        // Step 1: Right before overlay fades, show the REAL hero underneath
+        // so the crossfade is invisible (replica === real hero)
+        const heroSection = document.getElementById('hero');
+        const navEl = document.getElementById('nav');
+
+        timeline.add(() => {
+            // Remove intro-active so real content can be visible
+            document.body.classList.remove('intro-active');
+
+            // Immediately show the hero and nav at full opacity underneath
+            if(heroSection) gsap.set(heroSection, { opacity: 1 });
+            if(navEl) gsap.set(navEl, { opacity: 1 });
+
+            // Force the hero sub-elements visible (they start with opacity:0 / translateY in CSS)
+            const badge = document.querySelector('.hero__badge');
+            const headline = document.querySelectorAll('.hl-inner');
+            const heroSub = document.getElementById('heroSub');
+            const heroActions = document.getElementById('heroActions');
+            if(badge) gsap.set(badge, { opacity: 1, y: 0 });
+            headline.forEach(h => gsap.set(h, { y: 0 }));
+            if(heroSub) gsap.set(heroSub, { opacity: 1, y: 0 });
+            if(heroActions) gsap.set(heroActions, { opacity: 1, y: 0 });
+
+            // Show the nav logo elements (they start transformed off-screen)
+            document.querySelectorAll('.logo-mark, .logo-sub').forEach(el => {
+                gsap.set(el, { y: 0 });
+            });
+
+            // Keep everything else hidden for now
+            children.forEach(el => {
+                if(el !== heroSection && el !== navEl) {
+                    gsap.set(el, { opacity: 0 });
+                }
+            });
+        }, p5Time - 0.05);
+
+        // Step 2: Fade the overlay away — since it matches the hero, this is invisible
+        timeline.to('#introAnimation', {
+            opacity: 0,
+            duration: 1.2,
+            ease: 'power2.inOut'
+        }, p5Time);
+
+        // Step 3: After overlay is gone, fade in the rest of the page
+        timeline.add(() => {
+            if(introOverlay) introOverlay.style.display = 'none';
+
+            const remaining = children.filter(el => el !== heroSection && el !== navEl);
+            gsap.to(remaining, {
+                opacity: 1,
+                duration: 1.0,
+                stagger: 0.08,
+                ease: 'power2.inOut',
+                onComplete: () => {
+                    if(typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+                }
+            });
+        }, p5Time + 1.0);
+
+    });
+  </script>
+
+  <!-- Ink spread: track cursor entry point on Let's Talk button -->
+  <script>
+    (function() {
+      const cta = document.querySelector('.nav__link--cta');
+      if (!cta) return;
+      cta.addEventListener('mouseenter', function(e) {
+        const rect = cta.getBoundingClientRect();
+        cta.style.setProperty('--ink-x', (e.clientX - rect.left) + 'px');
+        cta.style.setProperty('--ink-y', (e.clientY - rect.top) + 'px');
+      });
+    })();
+  </script>
 </body>
 </html>
