@@ -269,7 +269,7 @@
      LAYER 2 — Magnetic Particles
      ============================ */
   let pCanvas, pCtx;
-  const PARTICLE_COUNT = 1200;
+  const PARTICLE_COUNT = 1800;
   const particles = [];
 
   // CTA bounding boxes for shape-snapping
@@ -310,37 +310,45 @@
       const driftX = Math.sin(this.life * this.drift + this.baseX * 0.01) * 0.15;
       const driftY = Math.cos(this.life * this.drift * 0.7 + this.baseY * 0.01) * 0.12;
 
-      // Mouse attraction
+      // Mouse distance
       const mx = mouse.x * width;
       const my = mouse.y * height;
       const dx = mx - this.x;
       const dy = my - this.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      const attractRadius = 200 + mouse.speed * 300;
 
+      // === CURSOR ILLUMINATE ZONE (medium range ~150px) ===
+      const glowRadius = 150;
       let fx = 0, fy = 0;
 
-      if (dist < attractRadius && dist > 5) {
-        const force = Math.pow(1 - dist / attractRadius, 2) * 0.8;
+      if (dist < glowRadius && dist > 3) {
+        // Smooth quadratic falloff — strongest at center, fades to edge
+        const proximity = 1 - dist / glowRadius;
+        const glow = proximity * proximity; // quadratic = premium feel
+
+        // Light up: boost alpha + size smoothly
+        const targetAlpha = this.baseAlpha + glow * 0.55;
+        const targetSize = (this.size * 0.5) + glow * 2.2;
+        this.alpha += (Math.min(targetAlpha, 0.8) - this.alpha) * 0.12;
+        this.size += (Math.min(targetSize, 3.2) - this.size) * 0.1;
+
+        // Track if particle is "lit" for the draw method bloom
+        this._lit = glow;
+
+        // Very gentle attraction — just a soft nudge, not a magnet
         const angle = Math.atan2(dy, dx);
+        this.orbitAngle += this.orbitSpeed * (1 + mouse.speed * 0.5);
+        const nudge = glow * 0.15;
+        fx = Math.cos(angle + this.orbitAngle) * nudge;
+        fy = Math.sin(angle + this.orbitAngle) * nudge;
+        fx += dx / dist * glow * 0.08;
+        fy += dy / dist * glow * 0.08;
 
-        // Swirl/orbit — particles spiral around cursor
-        this.orbitAngle += this.orbitSpeed * (1 + mouse.speed);
-        const orbitForce = force * 0.6;
-        fx = Math.cos(angle + this.orbitAngle) * orbitForce * 2;
-        fy = Math.sin(angle + this.orbitAngle) * orbitForce * 2;
-
-        // Slight pull toward center
-        fx += dx / dist * force * 0.3;
-        fy += dy / dist * force * 0.3;
-
-        // Brighten near cursor
-        this.alpha = Math.min(this.baseAlpha + force * 0.6, 0.85);
-        this.size = Math.min(this.size + force * 0.5, 3.5);
       } else {
-        // Return to base alpha/size
-        this.alpha += (this.baseAlpha - this.alpha) * 0.02;
-        this.size += ((Math.random() * 1.8 + 0.4) - this.size) * 0.01;
+        // Smoothly return to base state
+        this.alpha += (this.baseAlpha - this.alpha) * 0.03;
+        this.size += ((Math.random() * 1.8 + 0.4) - this.size) * 0.008;
+        this._lit = Math.max(0, (this._lit || 0) - 0.03); // fade out glow
       }
 
       // Apply forces with easing (never linear)
@@ -365,6 +373,8 @@
     }
 
     draw(ctx) {
+      const lit = this._lit || 0;
+
       // Draw trail
       for (let i = 0; i < this.trail.length; i++) {
         const t = this.trail[i];
@@ -377,17 +387,40 @@
         ctx.fill();
       }
 
-      // Draw particle with glow
+      // Draw particle core — brighter when lit
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(200, 210, 225, ${this.alpha})`;
+      if (lit > 0.05) {
+        // Warm white when illuminated
+        const r = Math.round(200 + lit * 55);
+        const g = Math.round(210 + lit * 40);
+        const b = Math.round(225 + lit * 30);
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${this.alpha})`;
+      } else {
+        ctx.fillStyle = `rgba(200, 210, 225, ${this.alpha})`;
+      }
       ctx.fill();
 
-      // Soft bloom for brighter particles
-      if (this.alpha > 0.35) {
+      // Soft bloom halo — shows when cursor is near (the "star lighting up" effect)
+      if (lit > 0.08) {
+        // Inner glow — warm silver
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(200, 215, 235, ${lit * 0.12})`;
+        ctx.fill();
+
+        // Outer bloom — steel blue aura
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(70, 130, 180, ${lit * 0.06})`;
+        ctx.fill();
+      }
+
+      // Base bloom for bright particles (even without cursor)
+      if (this.alpha > 0.4 && lit < 0.1) {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(70, 130, 180, ${(this.alpha - 0.35) * 0.15})`;
+        ctx.fillStyle = `rgba(70, 130, 180, ${(this.alpha - 0.4) * 0.12})`;
         ctx.fill();
       }
     }
@@ -578,12 +611,13 @@
      VISIBILITY (IntersectionObserver)
      ============================ */
   function initVisibility() {
+    const zone = document.getElementById('immersiveZone') || container;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         isVisible = entry.isIntersecting;
       });
-    }, { threshold: 0.05 });
-    observer.observe(container);
+    }, { threshold: 0.02 });
+    observer.observe(zone);
   }
 
 
@@ -591,7 +625,8 @@
      CTA HOVER — Snap Particles to Shape
      ============================ */
   function initCTAHover() {
-    const ctas = container.querySelectorAll('.btn, .service-card__link');
+    const zone = document.getElementById('immersiveZone') || container;
+    const ctas = zone.querySelectorAll('.btn, .service-card__link, .work-card__tags span');
     ctas.forEach(cta => {
       cta.addEventListener('mouseenter', () => {
         const rect = cta.getBoundingClientRect();
